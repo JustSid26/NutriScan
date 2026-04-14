@@ -69,9 +69,10 @@ ${sanitizedDescription ? "Description of meal: " + sanitizedDescription : ""}`;
     const parsedData: NutritionResult = JSON.parse(jsonStr);
 
     return NextResponse.json(parsedData, { status: 200 });
-  } catch {
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
     return NextResponse.json(
-      { error: "Failed to analyze meal. Please try again." },
+      { error: "Failed to analyze meal. Please try again.", details: message },
       { status: 500 }
     );
   }

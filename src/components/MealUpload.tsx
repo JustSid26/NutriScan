@@ -69,7 +69,7 @@ export default function MealUpload() {
         router.push('/results');
       } else {
         const errBody = await res.json().catch(() => null);
-        setError(errBody?.error || "Analysis failed. Please try again.");
+        setError(errBody?.details || errBody?.error || "Analysis failed. Please try again.");
       }
     } catch {
       setError("Network error. Please check your connection.");
